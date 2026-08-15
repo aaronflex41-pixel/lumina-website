@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Lumina EdTech</title>
+  <meta name="description" content="Lumina's privacy policy explains how we collect, use, protect, and store student data and personal information.">
+  <link rel="icon" href="assets/LUMINA.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-premium sticky-top navbar-light bg-white">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="assets/LUMINA.png" alt="Lumina Logo" height="40" class="me-2">
+        
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-2"><button id="theme-toggle" class="btn btn-light rounded-circle p-2 border-0" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-5 bg-light text-center border-bottom">
+    <div class="container py-3"><h1 class="display-5 fw-bold font-heading">Privacy Policy</h1><p class="text-muted">Last updated: August 2026</p></div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 legal-content">
+          <h2>1. Introduction</h2>
+          <p>Lumina Educational Technology ("Lumina", "we", "us", or "our") is committed to protecting the privacy and security of all users, especially student minors. This Privacy Policy explains how we collect, use, disclose, and safeguard personal information when you use our mobile applications, desktop software, and website.</p>
+
+          <h2>2. Information We Collect</h2>
+          <p><strong>Account Information:</strong> Name, email address, phone number, school code, and student grade level provided during registration.</p>
+          <p><strong>Learning Data:</strong> Practice question responses, accuracy rates, time-per-question metrics, study streak calendars, and adaptive analytics outputs.</p>
+          <p><strong>Device Information:</strong> Operating system type, app version, device model, and crash diagnostic logs for performance optimization.</p>
+          <p><strong>Payment Records:</strong> School code verification attempts, bank transfer references, and uploaded payment receipt files.</p>
+
+          <h2>3. How We Use Information</h2>
+          <p>We use collected data exclusively to: deliver adaptive learning recommendations, generate performance analytics charts, enable teacher dashboard insights for partner schools, verify payment subscriptions, improve platform reliability, and send critical product updates.</p>
+
+          <h2>4. Data Security</h2>
+          <p>All data transmissions use TLS 1.3 encryption. Firebase Authentication ensures secure credential management. Payment proof files are stored in encrypted Firebase Storage buckets. We never store raw passwords — all credentials are hashed using industry-standard algorithms.</p>
+
+          <h2>5. Third-Party Sharing</h2>
+          <p>Lumina does not sell, trade, or rent personal information. We share data only with: Firebase (Google Cloud infrastructure for data storage), and authorized school administrators who manage their institution's teacher dashboard.</p>
+
+          <h2>6. Children's Privacy</h2>
+          <p>Lumina is designed for educational use by students aged 13 and above. For users under 13, parental or guardian consent is required. We comply with applicable children's data protection regulations.</p>
+
+          <h2>7. Data Retention</h2>
+          <p>Account and learning data are retained for the duration of active subscription. Upon account deletion request, all personal data is permanently removed within 30 days.</p>
+
+          <h2>8. Your Rights</h2>
+          <p>You have the right to: access your stored data, request corrections, request data deletion, withdraw consent at any time, and file complaints with relevant data protection authorities.</p>
+
+          <h2>9. Contact</h2>
+          <p>For privacy-related questions, contact our Data Protection Officer at <a href="mailto:privacy@lumina.edu.ng">privacy@lumina.edu.ng</a> or call <a href="tel:08028079608">+234 802 807 9608</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="border-top border-secondary pt-4 text-center">
+        <p class="mb-0 small text-muted">&copy; 2026 Lumina Educational Technology. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

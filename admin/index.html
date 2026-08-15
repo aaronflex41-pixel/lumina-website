@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Lumina EdTech</title>
+  <meta name="description" content="Lumina platform administrator dashboard for managing schools, students, payments, and system configurations.">
+  <link rel="icon" href="../assets/LUMINA.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .admin-sidebar { min-height: calc(100vh - 70px); border-right: 1px solid #e9ecef; background: white; }
+    .admin-nav-link { color: #495057; font-weight: 500; border-radius: 0.5rem; margin-bottom: 0.25rem; padding: 0.75rem 1rem; transition: all 0.2s; }
+    .admin-nav-link:hover { background-color: #f1f3f5; color: #1E3A8A; }
+    .admin-nav-link.active { background-color: #e0e7ff; color: #1E3A8A; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <img src="../assets/LUMINA.png" alt="Lumina Logo" height="35" class="me-2">
+        <span class="fw-bold fs-4 text-primary font-heading">Lumina Admin</span>
+      </a>
+      <div id="admin-user-info" class="d-flex align-items-center">
+        <span id="admin-user-email" class="me-3 text-muted fw-semibold d-none d-md-inline"></span>
+        <button id="admin-logout-btn" class="btn btn-outline-danger btn-sm"><i class="fas fa-sign-out-alt me-1"></i>Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <!-- AUTHENTICATION SECTION -->
+    <div id="admin-auth-section" class="row justify-content-center align-items-center" style="min-height: 80vh;">
+      <div class="col-md-5 col-lg-4">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:70px; height:70px;">
+              <i class="fas fa-user-shield fs-2"></i>
+            </div>
+            <h3 class="fw-bold font-heading">Admin Access</h3>
+            <p class="text-muted small">Enter your administrator credentials to manage the Lumina platform.</p>
+          </div>
+          <form id="admin-login-form">
+            <div class="mb-3">
+              <label for="adminEmail" class="form-label fw-semibold">Admin Email / Username</label>
+              <input type="text" class="form-control bg-light" id="adminEmail" required placeholder="admin@lumina.edu or 1234">
+            </div>
+            <div class="mb-4">
+              <label for="adminPassword" class="form-label fw-semibold">Password</label>
+              <input type="password" class="form-control bg-light" id="adminPassword" required placeholder="Default: 1234">
+            </div>
+            <button type="submit" class="btn btn-premium-primary w-100 py-2"><i class="fas fa-lock me-2"></i>Secure Login</button>
+          </form>
+          <div class="mt-4 p-3 bg-light rounded text-center small text-muted">
+            Default Admin Credentials:<br> Username: <strong>1234</strong> | Password: <strong>1234</strong><br>
+            <span class="text-secondary">(or admin@lumina.edu / admin123)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN PANEL (Hidden until logged in) -->
+    <div id="admin-panel-section" class="row d-none">
+      
+      <!-- Sidebar Navigation -->
+      <div class="col-lg-2 col-md-3 p-3 admin-sidebar d-none d-md-block">
+        <div class="d-flex flex-column h-100">
+          <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+              <a href="#tab-dashboard" class="nav-link admin-nav-link active"><i class="fas fa-chart-line me-2"></i>Dashboard</a>
+            </li>
+            <li><hr class="dropdown-divider my-2"></li>
+            <li class="nav-item">
+              <a href="#tab-schools-using" class="nav-link admin-nav-link d-flex justify-content-between align-items-center"><span class="d-flex align-items-center"><i class="fas fa-school me-2"></i>Schools Using</span><span id="sidebar-schools-using-badge" class="badge bg-success rounded-pill ms-1">0</span></a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-bookings" class="nav-link admin-nav-link d-flex justify-content-between align-items-center"><span class="d-flex align-items-center"><i class="fas fa-calendar-alt me-2"></i>Demo Bookings</span><span id="sidebar-bookings-badge" class="badge bg-primary rounded-pill ms-1">0</span></a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-partnerships" class="nav-link admin-nav-link"><i class="fas fa-handshake me-2"></i>School Partners</a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-payments" class="nav-link admin-nav-link"><i class="fas fa-money-check-alt me-2"></i>Payments & Access</a>
+            </li>
+            <li><hr class="dropdown-divider my-2"></li>
+            <li class="nav-item">
+              <a href="#tab-downloads" class="nav-link admin-nav-link"><i class="fas fa-download me-2"></i>App Versions</a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-news" class="nav-link admin-nav-link"><i class="fas fa-newspaper me-2"></i>Announcements</a>
+            </li>
+            <li class="nav-item">
+              <a href="#tab-faqs" class="nav-link admin-nav-link"><i class="fas fa-question-circle me-2"></i>Manage FAQs</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="col-lg-10 col-md-9 p-4 p-md-5">
+        
+        <!-- 1. DASHBOARD & CONFIGURATION -->
+        <div id="tab-dashboard" class="admin-tab-content">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold font-heading mb-0">Platform Overview</h2>
+          </div>
+          
+          <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3">
+              <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-4 border-success">
+                <div class="card-body">
+                  <h6 class="text-muted fw-semibold">Schools Using Software</h6>
+                  <h2 class="fw-bold mb-0 text-success" id="dash-schools-using-count">0</h2>
+                  <small class="text-muted">Via Demo & WhatsApp</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-4 border-primary">
+                <div class="card-body">
+                  <h6 class="text-muted fw-semibold">Demo Session Bookings</h6>
+                  <h2 class="fw-bold mb-0 text-primary" id="dash-demo-bookings-count">0</h2>
+                  <small class="text-muted">Booked Requests</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-4 border-info">
+                <div class="card-body">
+                  <h6 class="text-muted fw-semibold">Active Students</h6>
+                  <h2 class="fw-bold mb-0 text-dark" id="dash-students-count">15K+</h2>
+                  <small class="text-muted">Registered learners</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="card border-0 shadow-sm rounded-4 h-100 border-start border-4 border-warning">
+                <div class="card-body">
+                  <h6 class="text-muted fw-semibold">App Downloads</h6>
+                  <h2 class="fw-bold mb-0 text-dark" id="dash-downloads-count">25K+</h2>
+                  <small class="text-muted">Installations</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Edit Live Stats -->
+            <div class="col-lg-8">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3">
+                  <h5 class="fw-bold mb-0"><i class="fas fa-edit text-primary me-2"></i>Update Public Statistics</h5>
+                </div>
+                <div class="card-body">
+                  <form id="admin-stats-form">
+                    <div class="row g-3">
+                      <div class="col-md-3"><label class="form-label small">Schools</label><input type="number" id="edit-stat-schools" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Students</label><input type="number" id="edit-stat-students" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Questions</label><input type="number" id="edit-stat-questions" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Improvement %</label><input type="number" id="edit-stat-improvement" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Downloads</label><input type="number" id="edit-stat-downloads" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Teachers</label><input type="number" id="edit-stat-teachers" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Centres</label><input type="number" id="edit-stat-centres" class="form-control form-control-sm"></div>
+                      <div class="col-md-3"><label class="form-label small">Exams</label><input type="number" id="edit-stat-exams" class="form-control form-control-sm"></div>
+                      <div class="col-12 text-end mt-3">
+                        <button type="submit" class="btn btn-primary btn-sm px-4">Save Stats to Firestore</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Edit Partnership Status -->
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3">
+                  <h5 class="fw-bold mb-0"><i class="fas fa-university text-primary me-2"></i>Exam Boards Status</h5>
+                </div>
+                <div class="card-body">
+                  <form id="admin-partners-form">
+                    <div class="mb-2">
+                      <label class="form-label small mb-1">JAMB Status</label>
+                      <select id="edit-partner-jamb" class="form-select form-select-sm"><option value="Official Partner">Official Partner</option><option value="Pending Review">Pending Review</option><option value="Not Yet Available">Not Yet Available</option></select>
+                    </div>
+                    <div class="mb-2">
+                      <label class="form-label small mb-1">WAEC Status</label>
+                      <select id="edit-partner-waec" class="form-select form-select-sm"><option value="Official Partner">Official Partner</option><option value="Pending Review">Pending Review</option><option value="Not Yet Available">Not Yet Available</option></select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label small mb-1">NECO Status</label>
+                      <select id="edit-partner-neco" class="form-select form-select-sm"><option value="Official Partner">Official Partner</option><option value="Pending Review">Pending Review</option><option value="Not Yet Available">Not Yet Available</option></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Update Statuses</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SCHOOLS USING SOFTWARE -->
+        <div id="tab-schools-using" class="admin-tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+              <h2 class="fw-bold font-heading mb-1">Schools Using Software</h2>
+              <p class="text-muted small mb-0">Overview of all schools and learning centres onboarded via Demo Bookings, WhatsApp, and Partnerships.</p>
+            </div>
+            <button class="btn btn-success rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addSchoolModal"><i class="fas fa-plus-circle me-1"></i>Add School / WhatsApp Enquiry</button>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-success">
+                <small class="text-muted fw-semibold">Total Schools Using</small>
+                <h3 class="fw-bold text-success mb-0" id="stat-schools-total">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-primary">
+                <small class="text-muted fw-semibold">Via Demo Session Book</small>
+                <h3 class="fw-bold text-primary mb-0" id="stat-schools-demo">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-info">
+                <small class="text-muted fw-semibold">Via WhatsApp Messages</small>
+                <h3 class="fw-bold text-info mb-0" id="stat-schools-whatsapp">0</h3>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-warning">
+                <small class="text-muted fw-semibold">Via School Partnerships</small>
+                <h3 class="fw-bold text-warning mb-0" id="stat-schools-partnership">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <h5 class="fw-bold mb-0">Active Software Adoption Directory</h5>
+              <div class="d-flex align-items-center gap-2">
+                <select id="filter-schools-source" class="form-select form-select-sm" style="width: 220px;">
+                  <option value="All">All Onboarding Sources</option>
+                  <option value="Demo Session Book">Demo Session Book</option>
+                  <option value="WhatsApp Message">WhatsApp Message</option>
+                  <option value="Partnership Application">School Partnership</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light text-muted">
+                    <tr>
+                      <th>School / Institution Name</th>
+                      <th>Principal / Contact</th>
+                      <th>Email & Phone</th>
+                      <th>Learning Centre</th>
+                      <th>Population / Address</th>
+                      <th>Onboarding Source</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-schools-using-table">
+                    <!-- Populated via admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DEMO BOOKINGS -->
+        <div id="tab-bookings" class="admin-tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 class="fw-bold font-heading mb-1">Demo Session Requests</h2>
+              <p class="text-muted small mb-0">List of users and institutions that filled out the Book a Demo Session form.</p>
+            </div>
+            <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill"><span id="demo-requests-badge">0</span> Requests</span>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light text-muted">
+                    <tr>
+                      <th>School Name</th>
+                      <th>Principal / Contact</th>
+                      <th>Learning Centre</th>
+                      <th>Email & Phone</th>
+                      <th>Population</th>
+                      <th>Preferred Date & Time</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-bookings-table">
+                    <!-- Populated via admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PAYMENTS & ACCESS -->
+        <div id="tab-payments" class="admin-tab-content d-none">
+
+        <!-- 5. APP DOWNLOAD VERSIONS -->
+        <div id="tab-downloads" class="admin-tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold font-heading mb-0">App Download Links</h2>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 col-lg-8">
+            <div class="card-body p-4">
+              <form id="admin-downloads-form">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold"><i class="fab fa-windows text-primary me-2"></i>Windows Version URL</label>
+                  <input type="url" id="edit-download-windows" class="form-control bg-light" placeholder="https://..." required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold"><i class="fab fa-apple text-dark me-2"></i>macOS Version URL</label>
+                  <input type="url" id="edit-download-macos" class="form-control bg-light" placeholder="https://..." required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold"><i class="fab fa-android text-success me-2"></i>Android APK URL</label>
+                  <input type="url" id="edit-download-android" class="form-control bg-light" placeholder="https://..." required>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label fw-semibold"><i class="fab fa-apple text-primary me-2"></i>iOS App Store URL</label>
+                  <input type="url" id="edit-download-ios" class="form-control bg-light" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn btn-premium-primary"><i class="fas fa-save me-2"></i>Save Download Links</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. ANNOUNCEMENTS -->
+        <div id="tab-news" class="admin-tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold font-heading mb-0">Publish Announcements</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3"><h5 class="fw-bold mb-0">New Update</h5></div>
+                <div class="card-body">
+                  <form id="admin-news-form">
+                    <div class="mb-3">
+                      <label class="form-label">Title</label>
+                      <input type="text" id="new-news-title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Category</label>
+                      <select id="new-news-type" class="form-select" required>
+                        <option value="Product Releases">Product Releases</option>
+                        <option value="Announcements">Announcements</option>
+                        <option value="Education News">Education News</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Content</label>
+                      <textarea id="new-news-content" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Publish News</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3"><h5 class="fw-bold mb-0">Recent Announcements</h5></div>
+                <div class="card-body p-3" id="admin-news-list" style="max-height: 500px; overflow-y: auto;">
+                  <!-- Populated via admin.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. FAQs MANAGER -->
+        <div id="tab-faqs" class="admin-tab-content d-none">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold font-heading mb-0">Manage FAQs</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3"><h5 class="fw-bold mb-0">Add New FAQ</h5></div>
+                <div class="card-body">
+                  <form id="admin-faq-form">
+                    <div class="mb-3">
+                      <label class="form-label">Question</label>
+                      <input type="text" id="new-faq-q" class="form-control" required placeholder="e.g. Does it work offline?">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Answer</label>
+                      <textarea id="new-faq-a" class="form-control" rows="5" required placeholder="Yes, you can use it without data..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add to FAQs</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-bottom py-3"><h5 class="fw-bold mb-0">Current FAQs</h5></div>
+                <div class="card-body p-3" id="admin-faq-list" style="max-height: 500px; overflow-y: auto;">
+                  <!-- Populated via admin.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="admin-toast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="admin-toast-body">
+          Notification message here.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO BOOKING DETAILS MODAL -->
+  <div class="modal fade" id="bookingDetailModal" tabindex="-1" aria-labelledby="bookingDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white py-3">
+          <h5 class="modal-title font-heading fw-bold" id="bookingDetailModalLabel"><i class="fas fa-calendar-alt me-2"></i>Demo Booking Request Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="bookingDetailModalBody">
+          <!-- Populated dynamically via admin.js -->
+        </div>
+        <div class="modal-footer bg-light border-top-0">
+          <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">Close</button>
+          <a id="booking-whatsapp-chat-btn" href="#" target="_blank" class="btn btn-success px-4 rounded-pill"><i class="fab fa-whatsapp me-2"></i>Chat Admin / School on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SCHOOL / WHATSAPP LEAD MODAL -->
+  <div class="modal fade" id="addSchoolModal" tabindex="-1" aria-labelledby="addSchoolModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header bg-success text-white py-3">
+          <h5 class="modal-title font-heading fw-bold" id="addSchoolModalLabel"><i class="fas fa-school me-2"></i>Register School Using Software</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="admin-add-school-form">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">School / Institution Name <span class="text-danger">*</span></label>
+              <input type="text" id="manual-school-name" class="form-control" required placeholder="e.g. Grace Academy">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Principal / Contact Person <span class="text-danger">*</span></label>
+              <input type="text" id="manual-contact-person" class="form-control" required placeholder="Full Name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Learning Centre (Optional)</label>
+              <input type="text" id="manual-learning-centre" class="form-control" placeholder="e.g. Bright Future Tutorial">
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email Address</label>
+                <input type="email" id="manual-email" class="form-control" placeholder="school@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone Number</label>
+                <input type="tel" id="manual-phone" class="form-control" placeholder="08012345678">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Onboarding Source <span class="text-danger">*</span></label>
+              <select id="manual-source" class="form-select" required>
+                <option value="WhatsApp Message">WhatsApp Message</option>
+                <option value="Demo Session Book">Demo Session Book</option>
+                <option value="Partnership Application">School Partnership</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Address / State</label>
+              <input type="text" id="manual-address" class="form-control" placeholder="Full address including state">
+            </div>
+          </div>
+          <div class="modal-footer bg-light border-top-0">
+            <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success rounded-pill px-4">Register School</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

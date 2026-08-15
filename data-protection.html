@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Protection Policy - Lumina EdTech</title>
+  <meta name="description" content="Lumina's data protection practices, encryption standards, and compliance with Nigerian data protection regulations.">
+  <link rel="icon" href="assets/LUMINA.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-premium sticky-top navbar-light bg-white"><div class="container"><a class="navbar-brand d-flex align-items-center" href="index.html"><img src="assets/LUMINA.png" alt="Lumina Logo" height="40" class="me-2"></a><button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav ms-auto align-items-center"><li class="nav-item"><a class="nav-link nav-link-premium" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link nav-link-premium" href="contact.html">Contact</a></li><li class="nav-item ms-2"><button id="theme-toggle" class="btn btn-light rounded-circle p-2 border-0" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li></ul></div></div></nav>
+
+  <section class="py-5 bg-light text-center border-bottom"><div class="container py-3"><h1 class="display-5 fw-bold font-heading">Data Protection Policy</h1><p class="text-muted">Last updated: August 2026</p></div></section>
+
+  <section class="py-5 bg-white">
+    <div class="container"><div class="row justify-content-center"><div class="col-lg-8 legal-content">
+      <h2>1. Commitment</h2>
+      <p>Lumina is committed to protecting the personal data of all users in compliance with the Nigeria Data Protection Regulation (NDPR) and international best practices.</p>
+      <h2>2. Data Controller</h2>
+      <p>Lumina Educational Technology acts as the data controller for all personal information processed through our platforms. Our Data Protection Officer can be reached at <a href="mailto:dpo@lumina.edu.ng">dpo@lumina.edu.ng</a>.</p>
+      <h2>3. Encryption Standards</h2>
+      <p>All data is encrypted in transit using TLS 1.3. Data at rest in Firebase Cloud Firestore is encrypted using AES-256. Payment proof files in Firebase Storage use server-side encryption.</p>
+      <h2>4. Access Controls</h2>
+      <p>Administrative access is restricted to authorized personnel only. Firebase Security Rules enforce document-level access control. Teacher dashboards can only access data from their registered institution.</p>
+      <h2>5. Breach Response</h2>
+      <p>In the event of a data breach, affected users will be notified within 72 hours. We maintain incident response procedures and conduct regular security audits.</p>
+      <h2>6. International Transfers</h2>
+      <p>Data may be processed on Google Cloud servers located outside Nigeria. Firebase infrastructure maintains SOC 2 Type II and ISO 27001 certifications.</p>
+      <h2>7. Your Rights Under NDPR</h2>
+      <p>You have the right to: access your data, rectify inaccuracies, erase data ("right to be forgotten"), restrict processing, data portability, and object to processing. Exercise these rights by contacting our DPO.</p>
+    </div></div></div>
+  </section>
+
+  <footer><div class="container"><div class="border-top border-secondary pt-4 text-center"><p class="mb-0 small text-muted">&copy; 2026 Lumina Educational Technology. All rights reserved.</p></div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="js/firebase-config.js"></script><script src="js/app.js"></script>
+</body>
+</html>
